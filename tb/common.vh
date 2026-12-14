@@ -26,5 +26,5 @@ initial begin
 end
 
 // Case inequality also detects unknown and high-impedance bits.
-`define CHECK(signal, expected) \
-    if ((signal) !== (expected)) $fatal(1, "%s: got %h, expected %h", `"signal`", (signal), (expected));
+`define CHECK(signal, want) \
+    if ((signal) !== (want)) $fatal(1, "%s: got %h, expected %h", `"signal`", (signal), (want));
