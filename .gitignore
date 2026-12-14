@@ -1,0 +1,7 @@
+.pixi/
+build/
+__pycache__/
+*.vcd
+*.vvp
+*.gtkw
+.DS_Store

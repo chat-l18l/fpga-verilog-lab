@@ -1,0 +1,28 @@
+[workspace]
+name = "fpga-verilog-lab"
+version = "0.1.0"
+channels = ["conda-forge"]
+platforms = ["linux-64", "win-64", "osx-64"]
+
+[dependencies]
+python = "3.12.*"
+iverilog = ">=12"
+verilator = ">=5.030"
+
+[target.linux-64.dependencies]
+gtkwave = ">=3.3.120"
+yosys = ">=0.50"
+
+[target.osx-64.dependencies]
+yosys = ">=0.50"
+
+[target.win-64.pypi-dependencies]
+yowasp-yosys = ">=0.50"
+
+[tasks]
+test = "python scripts/lab.py test"
+simulate = "python scripts/lab.py simulate"
+wave = "python scripts/lab.py wave"
+lint = "python scripts/lab.py lint"
+synth = "python scripts/lab.py synth"
+check = { depends-on = ["test", "lint", "synth"] }
